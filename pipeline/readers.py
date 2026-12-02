@@ -10,6 +10,12 @@ A reader asks for everything that is published from the start date on, so menus 
 and simply overwritten on later runs. A reader that breaks returns nothing and is reported; the others carry on.
 """
 import datetime as dt, html, json, re, time, urllib.parse, urllib.request
+import http.cookiejar
+
+if __package__:
+    from .label_evidence import duesseldorf_notes
+else:
+    from label_evidence import duesseldorf_notes
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; plant-based-mensa-tracker; +https://github.com/fburgerdev/website-stuwerke)"}
 
@@ -64,7 +70,7 @@ def muenchen(start):
                         notes.append("Fisch")
                     p = (dish.get("prices") or {}).get("students") or {}
                     meals.append({"name": dish["name"], "category": dish.get("dish_type") or "", "notes": notes,
-                                  "prices": {"students": p.get("base_price") or None}})
+                                  "prices": {"students": None if p.get("price_per_unit") else p.get("base_price") or None}})
                 days.append({"date": d["date"], "meals": meals})
         loc = c.get("location") or {}
         city = (loc.get("address") or "").split(",")[-1].strip() or "München"
@@ -368,7 +374,7 @@ def duesseldorf(start):
                 name = text((re.search(r'<div class="container">(.*?)</div>\s*</div>', item, re.S) or [None, ""])[1])
                 price = euro((re.search(r"Studierende:\s*([\d,]+)", item) or [None, ""])[1])
                 if name:
-                    meals.append({"name": name, "category": cat, "notes": [], "prices": {"students": price}})
+                    meals.append({"name": name, "category": cat, "notes": duesseldorf_notes(item), "prices": {"students": price}})
             if meals:
                 days.append({"date": f"{date.group(3)}-{date.group(2)}-{date.group(1)}", "meals": meals})
         if days:
@@ -777,7 +783,7 @@ def ost_brandenburg(start):
                     cat = "Beilagen"
                 by.setdefault(oid, {}).setdefault(dish["datum"][:10], []).append(
                     {"name": dish.get("gerichtname") or "", "category": cat, "notes": notes,
-                     "prices": {"students": (g.get("zusatzinformationen") or {}).get("mitarbeiterpreisDecimal2")}})
+                     "prices": {"students": None}})  # The identified price is for employees.
         for oid, days in by.items():
             name = outlets.get(oid) or f"Mensa {oid}"
             out.append({"key": f"ost-brandenburg:{oid}", "sw": "ost-brandenburg", "name": name,
@@ -786,7 +792,67 @@ def ost_brandenburg(start):
     return out
 
 
-READERS = {"muenchen": muenchen, "ostniedersachsen": ostniedersachsen, "bodensee": bodensee,
+def siegen_meals(page):
+    meals = []
+    for section in re.findall(r"<section\b[^>]*>(.*?)</section>", page, re.S):
+        heading = re.search(r"class='[^']*\bgruppenname'>(.*?)</div>", section, re.S)
+        if not heading:
+            continue
+        for article in re.findall(r"<article\b[^>]*>(.*?)</article>", section, re.S):
+            # Each article repeats the same dish for mobile and desktop.
+            title = re.search(r"visible-xs-block'[^>]*>.*?<span\b[^>]*>(.*?)</span>", article, re.S)
+            if not title:
+                continue
+            name = text(re.sub(r"<sup\b.*?</sup>", "", title[1], flags=re.S))
+            if not name:
+                continue
+            cat = text(heading[1])
+            if not cat and re.match(r"Frühstück|Frische Waffeln|Ciabatta", name, re.I):
+                cat = "Snack"
+            notes = [text(s) for s in re.findall(r"class='iconLarge' title='([^']+)'", article)]
+            # Icons cover all components, e.g. pork schnitzel with a vegetarian sauce.
+            if any(re.search(r"fleisch|geflügel|fisch|lamm|wild", n, re.I) for n in notes):
+                notes = ["Fleisch"]
+            elif "vegetarisch" in notes:
+                notes = ["vegetarisch"]
+            prices = re.search(r"&euro;([^<]+)", article)
+            price = euro(text(prices[1]).split("/")[0]) if prices else None
+            meals.append({"name": name, "category": cat, "notes": notes, "prices": {"students": price}})
+    return meals
+
+
+def siegen(start):
+    # Public menu embedded at studierendenwerk-siegen.de/gastro/speiseplaene/.
+    base = "https://sw-siegen-spl87.maxmanager.xyz/"
+    session = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    session.addheaders = list(UA.items())
+    with session.open(base, timeout=40) as response:
+        page = response.read().decode("utf-8")
+    picker = re.search(r"<select id='listbox-locations'[^>]*>(.*?)</select>", page, re.S)
+    if not picker:
+        raise ValueError("Siegen location selector missing")
+    week_fields = {key: value for key, value in re.findall(
+        r"<input id='(startThisWeek|startNextWeek)'[^>]* value='([\d-]+)'", page)}
+    out = []
+    for loc, name in re.findall(r"<option value='(\d+)'\s*/?>([^<]+)", picker[1]):
+        days = []
+        for day in weekdays(dt.date.fromisoformat(week_fields["startThisWeek"]), 10):
+            if day < start:
+                continue
+            params = dict(func="make_spl", locId=loc, date=day.isoformat(), lang="de", **week_fields)
+            with session.open(base + "inc/ajax-php_konnektor.inc.php",
+                              urllib.parse.urlencode(params).encode(), timeout=40) as response:
+                meals = siegen_meals(response.read().decode("utf-8"))
+            if meals:
+                days.append({"date": day.isoformat(), "meals": meals})
+            time.sleep(0.2)
+        if days:
+            out.append({"key": f"siegen:{loc}", "sw": "siegen", "name": text(name), "city": "Siegen",
+                        "pos": None, "days": days})
+    return out
+
+
+READERS = {"siegen": siegen, "muenchen": muenchen, "ostniedersachsen": ostniedersachsen, "bodensee": bodensee,
            "rostock-wismar": rostock_wismar, "vorderpfalz": vorderpfalz,
            "bonn": bonn, "dortmund": dortmund, "duesseldorf": duesseldorf, "essen-duisburg": essen_duisburg, "paderborn": paderborn,
            "chemnitz-zwickau": chemnitz_zwickau, "oberfranken": oberfranken, "giessen": giessen, "koblenz": koblenz, "goettingen": goettingen, "bremen": bremen, "halle": halle, "osnabrueck": osnabrueck, "ost-brandenburg": ost_brandenburg,
