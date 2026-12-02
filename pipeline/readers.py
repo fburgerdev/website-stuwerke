@@ -783,7 +783,7 @@ def ost_brandenburg(start):
                     cat = "Beilagen"
                 by.setdefault(oid, {}).setdefault(dish["datum"][:10], []).append(
                     {"name": dish.get("gerichtname") or "", "category": cat, "notes": notes,
-                     "prices": {"students": (g.get("zusatzinformationen") or {}).get("mitarbeiterpreisDecimal2")}})
+                     "prices": {"students": None}})  # The identified price is for employees.
         for oid, days in by.items():
             name = outlets.get(oid) or f"Mensa {oid}"
             out.append({"key": f"ost-brandenburg:{oid}", "sw": "ost-brandenburg", "name": name,
