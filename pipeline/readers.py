@@ -12,6 +12,11 @@ and simply overwritten on later runs. A reader that breaks returns nothing and i
 import datetime as dt, html, json, re, time, urllib.parse, urllib.request
 import http.cookiejar
 
+if __package__:
+    from .label_evidence import duesseldorf_notes
+else:
+    from label_evidence import duesseldorf_notes
+
 UA = {"User-Agent": "Mozilla/5.0 (compatible; plant-based-mensa-tracker; +https://github.com/fburgerdev/website-stuwerke)"}
 
 
@@ -369,7 +374,7 @@ def duesseldorf(start):
                 name = text((re.search(r'<div class="container">(.*?)</div>\s*</div>', item, re.S) or [None, ""])[1])
                 price = euro((re.search(r"Studierende:\s*([\d,]+)", item) or [None, ""])[1])
                 if name:
-                    meals.append({"name": name, "category": cat, "notes": [], "prices": {"students": price}})
+                    meals.append({"name": name, "category": cat, "notes": duesseldorf_notes(item), "prices": {"students": price}})
             if meals:
                 days.append({"date": f"{date.group(3)}-{date.group(2)}-{date.group(1)}", "meals": meals})
         if days:
