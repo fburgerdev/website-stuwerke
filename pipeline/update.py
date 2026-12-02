@@ -15,6 +15,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from stuwerke_base import SW  # noqa: E402
 import readers  # noqa: E402
+from dish_archive import DishArchive  # noqa: E402
 
 API = "https://openmensa.org/api/v2"
 WEEKLY = os.path.join(ROOT, "data", "weekly.json")
@@ -124,24 +125,34 @@ def monday(d):
     return d - dt.timedelta(days=d.weekday())
 
 
-def day_record(day):
-    """Classify one day of one canteen: counts per class and the student prices behind them."""
-    seen, rec = set(), {"v": 0, "g": 0, "m": 0, "u": 0, "p": {"v": [], "g": [], "m": []}}
+def main_dishes(day):
+    seen = set()
     if day.get("closed"):
-        return None
+        return
     for meal in day.get("meals", []):
         if not is_main(meal):
             continue
         key = (meal.get("name") or "").strip().lower()
-        if key in seen:
+        if not key or key in seen:
             continue
         seen.add(key)
-        k = classify(meal)
+        yield meal, classify(meal)
+
+
+def day_record(day, archive=None, canteen_id=None, source=None):
+    """Count and archive the same set of classified main dishes."""
+    dishes = list(main_dishes(day))
+    if not dishes:
+        return None
+    if archive is not None:
+        archive.observe(canteen_id, day["date"], dishes, source)
+    rec = {"v": 0, "g": 0, "m": 0, "u": 0, "p": {"v": [], "g": [], "m": []}}
+    for meal, k in dishes:
         rec[k] += 1
         p = (meal.get("prices") or {}).get("students")
         if k in rec["p"] and p and 1.3 <= p < 15:
             rec["p"][k].append(round(p, 2))
-    return rec if seen else None
+    return rec
 
 
 def merge_days(records):
@@ -164,9 +175,9 @@ def merge_days(records):
     return rec
 
 
-def week_record(days):
+def week_record(days, archive=None, canteen_id=None, source=None):
     """Aggregate one week of one canteen into counts and median student prices."""
-    return merge_days(day_record(d) for d in days)
+    return merge_days(day_record(d, archive, canteen_id, source) for d in days)
 
 
 def due(name, report, today):
@@ -194,6 +205,7 @@ def main():
 
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     weekly = json.load(open(WEEKLY)) if os.path.exists(WEEKLY) else {}
+    archive = DishArchive(os.path.join(ROOT, "data", "dishes"))
     mapped = map_canteens(all_canteens())
     if len(mapped) < 100:
         sys.exit("canteen list looks broken, aborting without changes")
@@ -226,10 +238,11 @@ def main():
     for c in custom:
         mapped[c["key"]] = {"sw": c["sw"], "name": c["name"], "city": c["city"], "pos": c["pos"], "source": "website"}
         for d in c["days"]:
-            rec = day_record(d)
+            rec = day_record(d, archive, c["key"], "reader:" + c["sw"])
             if rec:
                 daily.setdefault(c["key"], {})[d["date"]] = rec
                 touched.setdefault(c["key"], set()).add(monday(dt.date.fromisoformat(d["date"])).isoformat())
+    archive.save()
     for key, wks in touched.items():
         for wk in wks:
             end = (dt.date.fromisoformat(wk) + dt.timedelta(days=7)).isoformat()
@@ -280,15 +293,17 @@ def main():
             if days is None:
                 continue
             days = [d for d in days if s.isoformat() <= d["date"] < (s + dt.timedelta(days=7)).isoformat()]
-            rec = week_record(days)
+            rec = week_record(days, archive, cid, f"{API}/canteens/{cid}/meals?start={s.isoformat()}")
             wk = weekly.setdefault(cid, {})
             if rec:
                 wk[s.isoformat()] = rec
             elif s.isoformat() not in wk:
                 wk[s.isoformat()] = None  # looked, nothing there: do not ask again in a backfill
             if done % 2000 == 0:
+                archive.save()
                 print(done, "done", flush=True)
                 json.dump(weekly, open(WEEKLY, "w"), separators=(",", ":"), sort_keys=True)
+    archive.save()
     json.dump(weekly, open(WEEKLY, "w"), separators=(",", ":"), sort_keys=True)
     print("weekly.json updated")
 

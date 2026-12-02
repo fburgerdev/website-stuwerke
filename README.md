@@ -24,3 +24,11 @@ python -m http.server -d docs
 ```
 
 The numbers show dishes offered, not dishes sold. See the Method section on the site.
+
+## Individual dish archive
+
+The daily updater also keeps the main dishes it observes in `data/dishes/YYYY-MM.json`. Each file is a JSON array covering one calendar month. Rows hold the service date (`date`), Mensa key from `data/canteens.json` (`canteen_id`), dish name, `classification` (v/g/m/u), and `student_price` in euros, or null when unavailable. The raw classification inputs supplied by the feed or reader are in `category`, `notes` and `name`. The `source` is the OpenMensa request URL or `reader:<Studierendenwerk ID>` identifying the adapter in `pipeline/readers.py`. OpenMensa rows also carry the source meal ID when available.
+
+Each date, canteen and trimmed lower-case dish name identifies one observation. Seeing it again updates its details. A failed reader, closed day or partial menu leaves previously observed dishes in place. A renamed dish remains a separate observation. Dates outside the current fetch window are retained indefinitely. Older aggregate-only weeks have no dish names to recover.
+
+The initial sample contains the 30 main dishes at Mensa UniCampus Magdeburg for the week of 3 June 2024. The source menu reproduced the existing weekly counts and all three median student prices. [OpenMensa menu for that week](https://openmensa.org/api/v2/canteens/1/meals?start=2024-06-03)
