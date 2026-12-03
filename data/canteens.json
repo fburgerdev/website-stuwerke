@@ -5526,6 +5526,41 @@
 "source": "website",
 "sw": "rostock-wismar"
 },
+"siegen:1": {
+"city": "Siegen",
+"name": "Mensa US",
+"pos": null,
+"source": "website",
+"sw": "siegen"
+},
+"siegen:2": {
+"city": "Siegen",
+"name": "Food Court",
+"pos": null,
+"source": "website",
+"sw": "siegen"
+},
+"siegen:3": {
+"city": "Siegen",
+"name": "Mensa AR",
+"pos": null,
+"source": "website",
+"sw": "siegen"
+},
+"siegen:4": {
+"city": "Siegen",
+"name": "Leo ENC",
+"pos": null,
+"source": "website",
+"sw": "siegen"
+},
+"siegen:5": {
+"city": "Siegen",
+"name": "Bistro",
+"pos": null,
+"source": "website",
+"sw": "siegen"
+},
 "vorderpfalz:311": {
 "city": "Landau",
 "name": "Mensa Landau Bürgerstraße",
