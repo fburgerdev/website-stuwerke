@@ -206,33 +206,6 @@
 ],
 "sw": "hamburg"
 },
-"1170": {
-"city": "Münster",
-"name": "Mensa Aasee",
-"pos": [
-51.9556033,
-7.6171766
-],
-"sw": "muenster"
-},
-"1171": {
-"city": "Münster",
-"name": "Mensa Da Vinci",
-"pos": [
-51.975125,
-7.6018753958676095
-],
-"sw": "muenster"
-},
-"1172": {
-"city": "Münster",
-"name": "Bistro Denkpause",
-"pos": [
-51.9682696,
-7.595463298034186
-],
-"sw": "muenster"
-},
 "118": {
 "city": "Hamburg",
 "name": "Hamburg, Mensa Bergedorf",
@@ -277,15 +250,6 @@
 9.858319759368896
 ],
 "sw": "hamburg"
-},
-"1213": {
-"city": "Münster",
-"name": "Mensa Bispinghof",
-"pos": [
-51.960441,
-7.619889281925753
-],
-"sw": "muenster"
 },
 "1216": {
 "city": "Kiel",
