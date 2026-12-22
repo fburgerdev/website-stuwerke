@@ -1391,15 +1391,6 @@
 ],
 "sw": "hamburg"
 },
-"1876": {
-"city": "Hamburg",
-"name": "STS Richard-Linde-Weg",
-"pos": [
-53.5006836,
-10.188747585043185
-],
-"sw": "hamburg"
-},
 "188": {
 "city": "Hamburg",
 "name": "Kochwerk Elbe",
@@ -4889,6 +4880,16 @@
 "pos": [
 48.3948,
 11.729338
+],
+"source": "website",
+"sw": "muenchen"
+},
+"muenchen:stucafe-arcisstr": {
+"city": "80333 München",
+"name": "StuCafé Arcisstraße (Audimax)",
+"pos": [
+48.149513,
+11.567171
 ],
 "source": "website",
 "sw": "muenchen"
