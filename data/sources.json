@@ -1,5 +1,5 @@
 {
- "_run": "2026-12-23",
+ "_run": "2026-12-24",
  "bodensee": {
   "canteens": 5,
   "last_run": "2026-12-22",
@@ -9,10 +9,10 @@
   "published_until": "2027-01-01"
  },
  "bonn": {
-  "canteens": 7,
-  "last_run": "2026-12-22",
-  "meals": 88,
-  "next_run": "2026-12-24",
+  "canteens": 1,
+  "last_run": "2026-12-24",
+  "meals": 3,
+  "next_run": "2026-12-25",
   "ok": true,
   "published_until": "2026-12-24"
  },
@@ -33,34 +33,34 @@
   "published_until": "2027-01-01"
  },
  "dortmund": {
-  "canteens": 12,
-  "last_run": "2026-12-17",
-  "meals": 457,
-  "next_run": "2026-12-24",
+  "canteens": 11,
+  "last_run": "2026-12-24",
+  "meals": 323,
+  "next_run": "2026-12-31",
   "ok": true,
-  "published_until": "2026-12-31"
+  "published_until": "2027-01-07"
  },
  "duesseldorf": {
-  "canteens": 3,
-  "last_run": "2026-12-23",
-  "meals": 6,
-  "next_run": "2026-12-24",
-  "ok": true,
+  "canteens": 0,
+  "last_ok": "2026-12-23",
+  "last_run": "2026-12-24",
+  "meals": 0,
+  "ok": false,
   "published_until": "2026-12-23"
  },
  "essen-duisburg": {
   "canteens": 1,
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "meals": 1,
-  "next_run": "2026-12-24",
+  "next_run": "2026-12-25",
   "ok": true,
-  "published_until": "2026-12-23"
+  "published_until": "2026-12-24"
  },
  "freiberg": {
-  "canteens": 2,
-  "last_run": "2026-12-22",
-  "meals": 12,
-  "next_run": "2026-12-24",
+  "canteens": 1,
+  "last_run": "2026-12-24",
+  "meals": 1,
+  "next_run": "2026-12-25",
   "ok": true,
   "published_until": "2026-12-24"
  },
@@ -75,7 +75,7 @@
  "goettingen": {
   "canteens": 0,
   "last_ok": "2026-12-14",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-18"
@@ -114,9 +114,9 @@
  },
  "oberfranken": {
   "canteens": 9,
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "meals": 36,
-  "next_run": "2026-12-24",
+  "next_run": "2026-12-25",
   "ok": true,
   "published_until": "2026-12-22"
  },
@@ -131,7 +131,7 @@
  "osnabrueck": {
   "canteens": 0,
   "last_ok": "2026-12-22",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-22"
@@ -163,18 +163,18 @@
  "rostock-wismar": {
   "canteens": 0,
   "last_ok": "2026-12-20",
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-18"
  },
  "siegen": {
   "canteens": 5,
-  "last_run": "2026-12-17",
-  "meals": 282,
-  "next_run": "2026-12-24",
+  "last_run": "2026-12-24",
+  "meals": 61,
+  "next_run": "2026-12-31",
   "ok": true,
-  "published_until": "2026-12-25"
+  "published_until": "2027-01-01"
  },
  "vorderpfalz": {
   "canteens": 5,
