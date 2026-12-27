@@ -1,5 +1,5 @@
 {
- "_run": "2026-12-26",
+ "_run": "2026-12-27",
  "bodensee": {
   "canteens": 5,
   "last_run": "2026-12-22",
@@ -11,7 +11,7 @@
  "bonn": {
   "canteens": 0,
   "last_ok": "2026-12-24",
-  "last_run": "2026-12-26",
+  "last_run": "2026-12-27",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-24"
@@ -43,7 +43,7 @@
  "duesseldorf": {
   "canteens": 0,
   "last_ok": "2026-12-23",
-  "last_run": "2026-12-26",
+  "last_run": "2026-12-27",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-23"
@@ -51,7 +51,7 @@
  "essen-duisburg": {
   "canteens": 0,
   "last_ok": "2026-12-25",
-  "last_run": "2026-12-26",
+  "last_run": "2026-12-27",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-25"
@@ -59,23 +59,23 @@
  "freiberg": {
   "canteens": 0,
   "last_ok": "2026-12-25",
-  "last_run": "2026-12-26",
+  "last_run": "2026-12-27",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-24"
  },
  "giessen": {
-  "canteens": 11,
-  "last_run": "2026-12-26",
-  "meals": 55,
-  "next_run": "2026-12-27",
-  "ok": true,
+  "canteens": 0,
+  "last_ok": "2026-12-26",
+  "last_run": "2026-12-27",
+  "meals": 0,
+  "ok": false,
   "published_until": "2026-12-25"
  },
  "goettingen": {
   "canteens": 0,
   "last_ok": "2026-12-14",
-  "last_run": "2026-12-26",
+  "last_run": "2026-12-27",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-18"
@@ -114,9 +114,9 @@
  },
  "oberfranken": {
   "canteens": 9,
-  "last_run": "2026-12-26",
+  "last_run": "2026-12-27",
   "meals": 36,
-  "next_run": "2026-12-27",
+  "next_run": "2026-12-28",
   "ok": true,
   "published_until": "2026-12-22"
  },
@@ -131,18 +131,18 @@
  "osnabrueck": {
   "canteens": 0,
   "last_ok": "2026-12-22",
-  "last_run": "2026-12-26",
+  "last_run": "2026-12-27",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-22"
  },
  "ost-brandenburg": {
   "canteens": 6,
-  "last_run": "2026-12-20",
-  "meals": 211,
-  "next_run": "2026-12-27",
+  "last_run": "2026-12-27",
+  "meals": 421,
+  "next_run": "2027-01-03",
   "ok": true,
-  "published_until": "2027-01-08"
+  "published_until": "2027-01-15"
  },
  "ostniedersachsen": {
   "canteens": 14,
@@ -163,7 +163,7 @@
  "rostock-wismar": {
   "canteens": 0,
   "last_ok": "2026-12-20",
-  "last_run": "2026-12-26",
+  "last_run": "2026-12-27",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-18"
