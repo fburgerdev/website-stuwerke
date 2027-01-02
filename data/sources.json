@@ -1,5 +1,5 @@
 {
- "_run": "2027-01-01",
+ "_run": "2027-01-02",
  "bodensee": {
   "canteens": 5,
   "last_run": "2026-12-29",
@@ -18,9 +18,9 @@
  },
  "bremen": {
   "canteens": 1,
-  "last_run": "2027-01-01",
+  "last_run": "2027-01-02",
   "meals": 2,
-  "next_run": "2027-01-02",
+  "next_run": "2027-01-03",
   "ok": true,
   "published_until": "2026-12-28"
  },
@@ -51,7 +51,7 @@
  "essen-duisburg": {
   "canteens": 0,
   "last_ok": "2026-12-25",
-  "last_run": "2027-01-01",
+  "last_run": "2027-01-02",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-25"
@@ -66,16 +66,16 @@
  },
  "giessen": {
   "canteens": 11,
-  "last_run": "2027-01-01",
+  "last_run": "2027-01-02",
   "meals": 11,
-  "next_run": "2027-01-02",
+  "next_run": "2027-01-03",
   "ok": true,
   "published_until": "2027-01-01"
  },
  "goettingen": {
   "canteens": 0,
   "last_ok": "2026-12-30",
-  "last_run": "2027-01-01",
+  "last_run": "2027-01-02",
   "meals": 0,
   "ok": false,
   "published_until": "2026-12-30"
